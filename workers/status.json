@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T23:45:29Z",
- "generated_at_epoch": 1795909529,
+ "generated_at": "2026-11-28T23:50:34Z",
+ "generated_at_epoch": 1795909834,
  "queue_depths": {
   "crew": 0,
   "main": 0,
@@ -9,7 +9,7 @@
  "queue_total": 0,
  "server_ok": true,
  "tasks_done": 235,
- "uptime_s": 3088,
+ "uptime_s": 3393,
  "workers": [
   {
    "completed": 1,
