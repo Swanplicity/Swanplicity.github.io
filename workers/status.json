@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T19:09:06Z",
- "generated_at_epoch": 1795892946,
+ "generated_at": "2026-11-28T22:54:10Z",
+ "generated_at_epoch": 1795906450,
  "queue_depths": {
   "crew": 0,
   "main": 0,
@@ -8,8 +8,8 @@
  },
  "queue_total": 0,
  "server_ok": true,
- "tasks_done": 226,
- "uptime_s": 911,
+ "tasks_done": 234,
+ "uptime_s": 9,
  "workers": [
   {
    "completed": 1,
@@ -282,31 +282,31 @@
    "state": "idle"
   },
   {
-   "completed": 25,
+   "completed": 27,
    "name": "personal_1",
    "pool": "personal",
    "state": "idle"
   },
   {
-   "completed": 35,
+   "completed": 36,
    "name": "personal_2",
    "pool": "personal",
    "state": "idle"
   },
   {
-   "completed": 24,
+   "completed": 26,
    "name": "personal_3",
    "pool": "personal",
    "state": "idle"
   },
   {
-   "completed": 28,
+   "completed": 30,
    "name": "personal_4",
    "pool": "personal",
    "state": "idle"
   },
   {
-   "completed": 29,
+   "completed": 30,
    "name": "personal_5",
    "pool": "personal",
    "state": "idle"
