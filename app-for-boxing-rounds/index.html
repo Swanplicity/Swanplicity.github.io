@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app-for-boxing-rounds</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #12100e; color: #f3ede2; }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  .sub { color: #b8ab90; margin: 0 0 20px; }
+  #phaseLabel { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+  #clock { font-size: 84px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0 20px; }
+  button { font-size: 16px; padding: 10px 18px; border-radius: 8px; border: 0; background: #d4a017; color: #14100a; font-weight: 700; cursor: pointer; margin: 0 4px; }
+</style>
+</head>
+<body data-kind="timer">
+<main>
+  <h1>App For Boxing Rounds</h1>
+  <p class="sub">create a timer app for boxing rounds</p>
+  <h2>Timer</h2>
+  <p id="phaseLabel">Focus</p>
+  <p id="clock">00:00</p>
+  <div id="presetRow"></div>
+  <button id="startBtn" type="button">Start</button>
+  <button id="pauseBtn" type="button">Pause</button>
+  <button id="resetBtn" type="button">Reset</button>
+  <p id="sessionLine"></p>
+</main>
+<script>
+"use strict";
+var PHASES = [
+  { name: "Focus", seconds: 1500 },
+  { name: "Break", seconds: 300 }
+];
+var SESSIONS_GOAL = 0;
+function remaining(startMs, durationSec, nowMs) {
+  var left = durationSec - Math.floor((nowMs - startMs) / 1000);
+  return left > 0 ? left : 0;
+}
+function formatClock(totalSec) {
+  var m = Math.floor(totalSec / 60);
+  var s = totalSec % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+function phaseAt(elapsedSec) {
+  var acc = 0;
+  for (var i = 0; i < PHASES.length; i++) {
+    if (elapsedSec < acc + PHASES[i].seconds) {
+      return { index: i, name: PHASES[i].name, offset: elapsedSec - acc };
+    }
+    acc += PHASES[i].seconds;
+  }
+  return { index: PHASES.length, name: "Done", offset: 0 };
+}
+var api = { PHASES: PHASES, SESSIONS_GOAL: SESSIONS_GOAL,
+            remaining: remaining,
+            formatClock: formatClock, phaseAt: phaseAt };
+if (typeof module !== "undefined" && module.exports) { module.exports = api; }
+if (typeof document === "undefined") { /* node: logic only */ }
+else {
+  var phaseIdx = 0, leftSec = PHASES[0].seconds, timerId = null, phaseStart = 0;
+  var clockEl = document.getElementById("clock");
+  var labelEl = document.getElementById("phaseLabel");
+  var sessionEl = document.getElementById("sessionLine");
+  var SESS_KEY = "casey-api-timer-sessions";
+  function sessionsDone() {
+    try { return parseInt(localStorage.getItem(SESS_KEY) || "0", 10) || 0; }
+    catch (e) { return 0; }
+  }
+  function render() {
+    clockEl.textContent = formatClock(leftSec);
+    labelEl.textContent = PHASES[phaseIdx] ? PHASES[phaseIdx].name : "Done";
+    if (SESSIONS_GOAL > 0) {
+      sessionEl.textContent = "Sessions done: " + sessionsDone() +
+        " of " + SESSIONS_GOAL + " today";
+    }
+  }
+  var presetRow = document.getElementById("presetRow");
+  if (PHASES.length > 1) {
+    PHASES.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = p.name + " · " + formatClock(p.seconds);
+      b.addEventListener("click", function () {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        phaseIdx = i; leftSec = PHASES[i].seconds; render();
+      });
+      presetRow.appendChild(b);
+    });
+  }
+  function tick() {
+    leftSec = remaining(phaseStart, PHASES[phaseIdx].seconds, Date.now());
+    if (leftSec <= 0) {
+      if (SESSIONS_GOAL > 0 && PHASES[phaseIdx].name === "Focus") {
+        try { localStorage.setItem(SESS_KEY,
+          String(sessionsDone() + 1)); } catch (e) {}
+      }
+      phaseIdx++;
+      if (phaseIdx >= PHASES.length) {
+        clearInterval(timerId); timerId = null; render(); return;
+      }
+      phaseStart = Date.now();
+      leftSec = PHASES[phaseIdx].seconds;
+    }
+    render();
+  }
+  document.getElementById("startBtn").addEventListener("click", function () {
+    if (timerId) return;
+    if (phaseIdx >= PHASES.length) { phaseIdx = 0; leftSec = PHASES[0].seconds; }
+    phaseStart = Date.now() - (PHASES[phaseIdx].seconds - leftSec) * 1000;
+    timerId = setInterval(tick, 250);
+    render();
+  });
+  document.getElementById("pauseBtn").addEventListener("click", function () {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    phaseIdx = 0; leftSec = PHASES[0].seconds; render();
+  });
+  render();
+}
+</script>
+<section id="casey-terms" style="max-width:760px;margin:32px auto;padding:18px;font-family:system-ui,sans-serif;line-height:1.5;opacity:.85"><h2>Terms of Service — App Terms</h2><p>App For Boxing Rounds is provided under these terms, matched to what it is:</p><ul><li>This app is for your personal use. Anything you enter stays in the app on this device unless the app plainly says otherwise.</li><li>The app is provided as-is, with no guarantee it will never lose what you put in — keep your own copy of anything that matters.</li><li>By tapping I Agree you accept these terms before using the app.</li></ul></section><div id="casey-agree-gate" style="position:fixed;inset:0;background:rgba(2,6,16,.88);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px"><div style="background:#0d1526;color:#eef2f8;border:1px solid #2c3d5f;border-radius:14px;max-width:520px;width:100%;padding:22px;font-family:system-ui,sans-serif;line-height:1.5"><h2 style="margin-top:0">App For Boxing Rounds — Terms of Service</h2><p>Before you use it, please agree to its terms:</p><ul><li>This app is for your personal use. Anything you enter stays in the app on this device unless the app plainly says otherwise.</li><li>The app is provided as-is, with no guarantee it will never lose what you put in — keep your own copy of anything that matters.</li><li>By tapping I Agree you accept these terms before using the app.</li></ul><button id="casey-agree-btn" style="background:#f5c044;color:#141414;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px">I Agree</button></div></div><script>(function(){var k="casey-terms-agreed-app-for-boxing-rounds";var g=document.getElementById("casey-agree-gate");if(!g)return;try{if(localStorage.getItem(k)==="yes"){g.style.display="none";return;}}catch(e){}var b=document.getElementById("casey-agree-btn");if(b){b.addEventListener("click",function(){try{localStorage.setItem(k,"yes");}catch(e){}g.style.display="none";});}})();</script><footer style="text-align:center;opacity:.65;font-size:12px;padding:12px;font-family:system-ui,sans-serif">© Casey Allen Swan · Swanplicity</footer></body>
+</html>
