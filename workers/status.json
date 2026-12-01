@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T11:15:04Z",
- "generated_at_epoch": 1796123704,
+ "generated_at": "2026-12-01T11:20:03Z",
+ "generated_at_epoch": 1796124003,
  "queue_depths": {
   "crew": 0,
   "main": 0,
@@ -8,245 +8,245 @@
  },
  "queue_total": 0,
  "server_ok": true,
- "tasks_done": 399,
- "uptime_s": 6036,
+ "tasks_done": 463,
+ "uptime_s": 270,
  "workers": [
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_1",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 4,
    "name": "crew_2",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_3",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 4,
+   "completed": 6,
    "name": "crew_4",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_5",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 6,
+   "completed": 8,
    "name": "crew_6",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 4,
    "name": "crew_7",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 3,
+   "completed": 5,
    "name": "crew_8",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 3,
+   "completed": 5,
    "name": "crew_9",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 3,
+   "completed": 4,
    "name": "crew_10",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_11",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 0,
+   "completed": 1,
    "name": "crew_12",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_13",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 5,
+   "completed": 7,
    "name": "crew_14",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 3,
    "name": "crew_15",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 5,
+   "completed": 6,
    "name": "crew_16",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 3,
    "name": "crew_17",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 3,
    "name": "crew_18",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 4,
+   "completed": 6,
    "name": "crew_19",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_20",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_21",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 3,
    "name": "crew_22",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 3,
    "name": "crew_23",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_24",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_25",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 3,
    "name": "crew_26",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 0,
+   "completed": 1,
    "name": "crew_27",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_28",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_29",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 3,
    "name": "crew_30",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 1,
+   "completed": 2,
    "name": "crew_31",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 4,
+   "completed": 5,
    "name": "crew_32",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 0,
+   "completed": 2,
    "name": "crew_33",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_34",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_35",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 2,
+   "completed": 4,
    "name": "crew_36",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 3,
+   "completed": 8,
    "name": "crew_37",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 4,
+   "completed": 6,
    "name": "crew_38",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 0,
+   "completed": 1,
    "name": "crew_39",
    "pool": "crew",
    "state": "idle"
   },
   {
-   "completed": 5,
+   "completed": 6,
    "name": "crew_40",
    "pool": "crew",
    "state": "idle"
