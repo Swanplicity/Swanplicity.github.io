@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T12:41:31Z",
- "generated_at_epoch": 1796128891,
+ "generated_at": "2026-12-01T12:46:34Z",
+ "generated_at_epoch": 1796129194,
  "queue_depths": {
   "crew": 0,
   "main": 0,
@@ -8,8 +8,8 @@
  },
  "queue_total": 0,
  "server_ok": true,
- "tasks_done": 516,
- "uptime_s": 3230,
+ "tasks_done": 523,
+ "uptime_s": 3533,
  "workers": [
   {
    "completed": 6,
@@ -108,7 +108,7 @@
    "state": "idle"
   },
   {
-   "completed": 6,
+   "completed": 7,
    "name": "crew_17",
    "pool": "crew",
    "state": "idle"
@@ -126,7 +126,7 @@
    "state": "idle"
   },
   {
-   "completed": 3,
+   "completed": 4,
    "name": "crew_20",
    "pool": "crew",
    "state": "idle"
@@ -252,7 +252,7 @@
    "state": "idle"
   },
   {
-   "completed": 19,
+   "completed": 20,
    "name": "worker_1",
    "pool": "main",
    "state": "idle"
@@ -264,7 +264,7 @@
    "state": "idle"
   },
   {
-   "completed": 10,
+   "completed": 12,
    "name": "worker_3",
    "pool": "main",
    "state": "idle"
@@ -288,7 +288,7 @@
    "state": "idle"
   },
   {
-   "completed": 67,
+   "completed": 68,
    "name": "personal_2",
    "pool": "personal",
    "state": "idle"
@@ -306,7 +306,7 @@
    "state": "idle"
   },
   {
-   "completed": 59,
+   "completed": 60,
    "name": "personal_5",
    "pool": "personal",
    "state": "idle"
