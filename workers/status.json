@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T16:23:59Z",
- "generated_at_epoch": 1796142239,
+ "generated_at": "2026-12-01T16:29:02Z",
+ "generated_at_epoch": 1796142542,
  "queue_depths": {
   "crew": 0,
   "main": 0,
@@ -8,8 +8,8 @@
  },
  "queue_total": 0,
  "server_ok": true,
- "tasks_done": 533,
- "uptime_s": 1518,
+ "tasks_done": 534,
+ "uptime_s": 1821,
  "workers": [
   {
    "completed": 6,
@@ -300,7 +300,7 @@
    "state": "idle"
   },
   {
-   "completed": 63,
+   "completed": 64,
    "name": "personal_4",
    "pool": "personal",
    "state": "idle"
